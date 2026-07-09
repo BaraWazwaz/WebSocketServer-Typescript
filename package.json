@@ -7,6 +7,8 @@
   "license": "MIT",
   "scripts": {
     "start": "tsx src/index.ts",
+    "start:server": "tsx src/server/index.ts",
+    "start:client": "tsx src/client/index.ts",
     "dev": "tsx watch src/index.ts"
   },
   "devDependencies": {
