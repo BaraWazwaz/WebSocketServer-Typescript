@@ -1,10 +1,12 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
+const { MODE } = process.env;
+
 function getLogFilePath(): string | undefined {
-    if (process.argv[0] !== `tsx` || process.argv[1] !== `watch`)
+    if (MODE !== `TEST`)
         return undefined;
-    const scriptPath = process.argv[2] as string; 
+    const scriptPath = process.argv[1] as string; 
     const baseName = path.basename(scriptPath, path.extname(scriptPath));
     return path.join(process.cwd(), `logs/${baseName}.log`);
 }

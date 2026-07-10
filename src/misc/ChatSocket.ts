@@ -54,5 +54,6 @@ export default class ChatSocket {
             await this.terminal.output(`[You] ${message}`);
         }
         this.terminal.close();
+        process.exit(0);
     }
 };
