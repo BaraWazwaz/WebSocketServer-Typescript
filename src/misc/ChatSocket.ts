@@ -1,0 +1,51 @@
+import { WebSocket } from "ws";
+import Terminal from "./Terminal";
+
+export default class ChatSocket {
+    private socket: WebSocket;
+    private terminal: Terminal;
+    private isChatOpen: boolean;
+    private isSocketOpen: boolean;
+
+    constructor(socket: WebSocket) {
+        this.socket         = socket;
+        this.terminal       = new Terminal();
+        this.isChatOpen     = true;
+        this.isSocketOpen   = true;
+
+        this.socket.on("message", async (data) => {
+            await this.terminal.output(`[Other] ${data.toString()}`);
+        });
+        this.socket.on("close", async () => {
+            await this.terminal.output(`[System] Server disconnected`);
+            await this.terminal.output(`[System] Connection ended`);
+            this.isChatOpen = false;
+        });
+        this.socket.on("error", async () => {
+            await this.terminal.output(`[System] Socket crashed`);
+            await this.terminal.output(`[System] Connection ended`);
+            this.isChatOpen = false;
+        });
+
+        this.start();
+    }
+    close() {
+        if (this.isSocketOpen) {
+            this.isSocketOpen = false;
+            if (this.socket.readyState === WebSocket.OPEN || this.socket.readyState === WebSocket.CONNECTING) {
+                this.socket.close();
+            }
+        }
+        this.isChatOpen = false;
+    }
+    private async start() {
+        while (this.isChatOpen) {
+            const message = await this.terminal.input();
+            if (!this.isChatOpen || this.socket.readyState !== WebSocket.OPEN)
+                break;
+            this.socket.send(message);
+            await this.terminal.output(`[You] ${message}`);
+        }
+        this.terminal.close();
+    }
+};

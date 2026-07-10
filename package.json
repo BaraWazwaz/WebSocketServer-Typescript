@@ -2,14 +2,12 @@
   "name": "WebSocketServer-Typescript",
   "version": "1.0.0",
   "description": "This is a test mini project to implement WebSocketServer API using Typescript",
-  "main": "src/index.ts",
+  "main": "src/server/index.ts",
   "author": "BaraWazwaz <wazwazbaraa@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "start": "tsx src/index.ts",
     "start:server": "tsx src/server/index.ts",
-    "start:client": "tsx src/client/index.ts",
-    "dev": "tsx watch src/index.ts"
+    "start:client": "tsx src/client/index.ts"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

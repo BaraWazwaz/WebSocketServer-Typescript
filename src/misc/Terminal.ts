@@ -7,7 +7,7 @@ export default class Terminal {
     }
     output(message: string): Promise<void> {
         return new Promise((resolve) => {
-            this.io.write(message);
+            this.io.write(`${message}\n`);
             setImmediate(resolve);
         });
     }
