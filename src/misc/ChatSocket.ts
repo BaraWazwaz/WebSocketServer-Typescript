@@ -1,5 +1,6 @@
 import { WebSocket } from "ws";
 import Terminal from "./Terminal";
+import log from './log'
 
 export default class ChatSocket {
     private socket: WebSocket;
@@ -26,9 +27,9 @@ export default class ChatSocket {
             await this.terminal.output(`[System] Connection ended`);
             this.isChatOpen = false;
         });
-
         this.start();
     }
+    @log
     close() {
         if (this.isSocketOpen) {
             this.isSocketOpen = false;
@@ -39,9 +40,14 @@ export default class ChatSocket {
         }
         this.isChatOpen = false;
     }
+    @log
     private async start() {
         while (this.isChatOpen) {
             const message = await this.terminal.input();
+            if (message === `$exit`) {
+                this.close();
+                break;
+            }
             if (!this.isChatOpen || this.socket.readyState !== WebSocket.OPEN)
                 break;
             this.socket.send(message);

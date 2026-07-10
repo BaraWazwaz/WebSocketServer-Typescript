@@ -6,8 +6,10 @@
   "author": "BaraWazwaz <wazwazbaraa@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "start:server": "tsx src/server/index.ts",
-    "start:client": "tsx src/client/index.ts"
+    "start:server": "tsx src/server.ts",
+    "start:client": "tsx src/client.ts",
+    "watch:server": "tsc watch src/server.ts",
+    "watch:client": "tsc watch src/client.ts"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
