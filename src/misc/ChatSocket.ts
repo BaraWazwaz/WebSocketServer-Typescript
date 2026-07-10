@@ -13,11 +13,11 @@ export default class ChatSocket {
         this.isChatOpen     = true;
         this.isSocketOpen   = true;
 
-        this.socket.on("message", async (data) => {
-            await this.terminal.output(`[Other] ${data.toString()}`);
+        this.socket.on("message", async (message) => {
+            await this.terminal.output(`[Other] ${message.toString()}`);
         });
         this.socket.on("close", async () => {
-            await this.terminal.output(`[System] Server disconnected`);
+            await this.terminal.output(`[System] Other disconnected`);
             await this.terminal.output(`[System] Connection ended`);
             this.isChatOpen = false;
         });
@@ -32,7 +32,8 @@ export default class ChatSocket {
     close() {
         if (this.isSocketOpen) {
             this.isSocketOpen = false;
-            if (this.socket.readyState === WebSocket.OPEN || this.socket.readyState === WebSocket.CONNECTING) {
+            if (this.socket.readyState === WebSocket.OPEN       ||
+                this.socket.readyState === WebSocket.CONNECTING) {
                 this.socket.close();
             }
         }

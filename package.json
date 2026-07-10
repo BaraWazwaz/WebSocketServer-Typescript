@@ -16,6 +16,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "async-mutex": "^0.5.0",
     "ws": "^8.21.0"
   }
 }
