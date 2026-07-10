@@ -19,7 +19,10 @@ export default class Terminal {
     ) {
         this.inputStream = inputStream;
         this.outputStream = outputStream;
-        this.io = readLine.createInterface(inputStream, outputStream);
+        this.io = readLine.createInterface({
+            input: inputStream,
+            output: outputStream
+        });
         this.mutex = new Mutex();
     }
     async output(message: string): Promise<void> {
@@ -33,9 +36,13 @@ export default class Terminal {
         });
     }
     async input(): Promise<string> {
-        return await this.mutex.runExclusive(() => {
-            return new Promise<string>(resolve => this.io.question("", answer => resolve(answer)));
+        const message = await new Promise<string>(resolve => this.io.question("", res => resolve(res)));
+        await this.mutex.runExclusive(() => {
+            readLine.moveCursor(this.outputStream, 0, -1);
+            readLine.clearLine(this.outputStream, 0);
+            readLine.cursorTo(this.outputStream, 0);
         });
+        return message;
     }
     close(): void {
         this.io.close();
@@ -50,6 +57,6 @@ export default class Terminal {
     restore(progress: Progress): void {
         const { line, cursor } = progress;
         this.outputStream.write(line);
-        this.outputStream.cursorTo(cursor);
+        readLine.cursorTo(this.outputStream, cursor);
     }
 };
